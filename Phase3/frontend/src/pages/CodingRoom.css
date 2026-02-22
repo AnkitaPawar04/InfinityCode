@@ -1,0 +1,333 @@
+/* ══════════════════════════════════════
+   CODING ROOM
+   ══════════════════════════════════════ */
+.cr-page {
+  min-height: 100vh;
+  background: #0d0d1a;
+  color: #e2e8f0;
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ─── State screens (connecting / error) ─── */
+.cr-state-center {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 3rem;
+}
+
+.cr-spinner {
+  width: 42px;
+  height: 42px;
+  border: 3px solid rgba(167,139,250,0.2);
+  border-top-color: #a78bfa;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.cr-state-icon {
+  font-size: 2.5rem;
+}
+
+.cr-state-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #e2e8f0;
+  margin: 0;
+}
+
+.cr-state-msg {
+  color: #94a3b8;
+  font-size: 1rem;
+  margin: 0;
+  text-align: center;
+}
+
+.cr-back-btn {
+  background: #7c3aed;
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 0.92rem;
+  font-weight: 600;
+  padding: 0.65rem 1.5rem;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  margin-top: 0.5rem;
+}
+
+.cr-back-btn:hover { opacity: 0.85; }
+
+/* ─── Toolbar ─── */
+.cr-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.55rem 1.25rem;
+  background: #141428;
+  border-bottom: 1px solid #2e2e4d;
+  flex-wrap: wrap;
+}
+
+.cr-toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.cr-toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Room code pill */
+.cr-code-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: rgba(124,58,237,0.15);
+  border: 1px solid rgba(124,58,237,0.35);
+  border-radius: 8px;
+  padding: 0.35rem 0.65rem;
+  cursor: pointer;
+  transition: background 0.18s;
+}
+
+.cr-code-pill:hover {
+  background: rgba(124,58,237,0.25);
+}
+
+.cr-code-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #a78bfa;
+  text-transform: uppercase;
+}
+
+.cr-code-val {
+  font-family: 'Fira Code', 'Courier New', monospace;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #c4b5fd;
+  letter-spacing: 0.08em;
+}
+
+.cr-code-copy {
+  font-size: 0.8rem;
+  color: #7c3aed;
+}
+
+/* Member count */
+.cr-member-badge {
+  font-size: 0.82rem;
+  color: #94a3b8;
+  background: #1e1e38;
+  border: 1px solid #2e2e4d;
+  border-radius: 6px;
+  padding: 0.3rem 0.65rem;
+}
+
+/* Language row */
+.cr-lang-row {
+  display: flex;
+  gap: 0.3rem;
+}
+
+.cr-lang-btn {
+  background: #1e1e38;
+  border: 1px solid #2e2e4d;
+  border-radius: 6px;
+  color: #94a3b8;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.3rem 0.55rem;
+  cursor: pointer;
+  transition: all 0.18s;
+}
+
+.cr-lang-btn:hover {
+  border-color: #7c3aed;
+  color: #a78bfa;
+}
+
+.cr-lang-btn--active {
+  background: rgba(124,58,237,0.2);
+  border-color: #7c3aed;
+  color: #a78bfa;
+}
+
+/* Icon buttons */
+.cr-icon-btn {
+  background: #1e1e38;
+  border: 1px solid #2e2e4d;
+  border-radius: 7px;
+  color: #94a3b8;
+  font-size: 0.95rem;
+  padding: 0.35rem 0.6rem;
+  cursor: pointer;
+  transition: all 0.18s;
+}
+
+.cr-icon-btn:hover {
+  border-color: #7c3aed;
+}
+
+.cr-icon-btn--warn {
+  background: rgba(239,68,68,0.1);
+  border-color: rgba(239,68,68,0.3);
+  color: #f87171;
+}
+
+/* Leave button */
+.cr-leave-btn {
+  background: none;
+  border: 1px solid #2e2e4d;
+  border-radius: 7px;
+  color: #94a3b8;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.35rem 0.85rem;
+  cursor: pointer;
+  transition: all 0.18s;
+}
+
+.cr-leave-btn:hover {
+  border-color: #f87171;
+  color: #f87171;
+}
+
+/* ─── Main grid ─── */
+.cr-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 0;
+  overflow: hidden;
+  height: calc(100vh - 112px); /* viewport - navbar - toolbar */
+}
+
+/* Editor column */
+.cr-editor-col {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0.75rem 0 0.75rem 0.75rem;
+}
+
+.cr-editor-col .se-wrap {
+  flex: 1;
+  border-radius: 10px 0 0 10px;
+}
+
+/* Right sidebar */
+.cr-sidebar {
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid #2e2e4d;
+  overflow: hidden;
+}
+
+.cr-run-section {
+  height: 200px;
+  flex-shrink: 0;
+  border-bottom: 1px solid #2e2e4d;
+}
+
+.cr-run-section .rp-wrap {
+  height: 100%;
+  border-radius: 0;
+  border: none;
+}
+
+.cr-members-section {
+  flex-shrink: 0;
+  border-bottom: 1px solid #2e2e4d;
+}
+
+.cr-members-section .ml-wrap {
+  border-radius: 0;
+  border: none;
+}
+
+.cr-chat-section {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.cr-chat-section .rc-wrap {
+  flex: 1;
+  border-radius: 0;
+  border: none;
+  min-height: 0;
+}
+
+/* ─── Light theme ─── */
+[data-theme="light"] .cr-page     { background: #f8fafc; }
+[data-theme="light"] .cr-toolbar  { background: #fff; border-color: #e2e8f0; }
+[data-theme="light"] .cr-grid     { background: #f8fafc; }
+[data-theme="light"] .cr-sidebar  { border-color: #e2e8f0; }
+[data-theme="light"] .cr-code-pill { background: rgba(124,58,237,0.08); }
+[data-theme="light"] .cr-member-badge { background: #f1f5f9; border-color: #e2e8f0; color: #64748b; }
+[data-theme="light"] .cr-lang-btn { background: #f1f5f9; border-color: #e2e8f0; color: #64748b; }
+[data-theme="light"] .cr-icon-btn { background: #f1f5f9; border-color: #e2e8f0; }
+[data-theme="light"] .cr-leave-btn { background: none; border-color: #e2e8f0; color: #64748b; }
+
+/* ─── Responsive ─── */
+@media (max-width: 900px) {
+  .cr-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr auto;
+    height: auto;
+  }
+
+  .cr-editor-col {
+    padding: 0.75rem;
+    height: 50vh;
+  }
+
+  .cr-editor-col .se-wrap {
+    border-radius: 10px;
+  }
+
+  .cr-sidebar {
+    border-left: none;
+    border-top: 1px solid #2e2e4d;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 200px 1fr;
+  }
+
+  .cr-run-section {
+    grid-column: 1 / -1;
+  }
+
+  .cr-members-section {
+    border-bottom: none;
+    border-right: 1px solid #2e2e4d;
+  }
+}
+
+@media (max-width: 600px) {
+  .cr-lang-row { display: none; }
+  .cr-sidebar {
+    grid-template-columns: 1fr;
+    grid-template-rows: 200px auto 250px;
+  }
+  .cr-members-section { border-right: none; }
+}
