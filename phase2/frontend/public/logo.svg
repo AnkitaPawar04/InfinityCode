@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="40" height="40">
-  <rect width="200" height="200" rx="20" fill="#7B3F00"/>
-  <g transform="translate(100,90)" fill="white">
-    <!-- Infinity symbol -->
-    <path d="M-45,0 C-45,-22 -28,-35 -10,-35 C5,-35 18,-25 28,-10 C38,-25 51,-35 66,-35 C84,-35 101,-22 101,0 C101,22 84,35 66,35 C51,35 38,25 28,10 C18,25 5,35 -10,35 C-28,35 -45,22 -45,0 Z M-10,-20 C-20,-20 -30,-12 -30,0 C-30,12 -20,20 -10,20 C2,20 14,10 22,0 C14,-10 2,-20 -10,-20 Z M66,-20 C54,-20 42,-10 34,0 C42,10 54,20 66,20 C76,20 86,12 86,0 C86,-12 76,-20 66,-20 Z" />
-  </g>
-  <text x="100" y="155" text-anchor="middle" fill="white" font-family="Arial,sans-serif" font-weight="bold" font-size="22" letter-spacing="1">INFINITYCODE</text>
-</svg>
