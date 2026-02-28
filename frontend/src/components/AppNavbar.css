@@ -1,0 +1,355 @@
+/* ════════════════════════════════════════════════
+   AppNavbar.css  —  Shared post-login navigation
+   Used by ALL authenticated pages
+   ════════════════════════════════════════════════ */
+
+/* ── NAV BAR ── */
+.app-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(26, 26, 26, 0.97);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(10px);
+}
+
+.app-nav-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+/* ── LOGO ── */
+.app-nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+.app-nav-logo img {
+  width: 32px;
+  height: 32px;
+  border-radius: 7px;
+}
+.app-nav-logo span {
+  font-size: 1rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #a78bfa, #60a5fa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── NAV LINKS ── */
+.app-nav-links {
+  display: flex;
+  align-items: stretch;
+  flex: 1;
+  height: 56px;
+}
+
+.app-nav-link {
+  display: inline-flex;
+  align-items: center;
+  height: 100%;
+  color: #94a3b8;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 0 0.85rem;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s, border-color 0.15s;
+  white-space: nowrap;
+}
+.app-nav-link:hover { color: #e2e8f0; }
+.app-nav-link.active {
+  color: #fff;
+  font-weight: 600;
+  border-bottom-color: #fbbf24;
+}
+
+/* ── RIGHT SECTION ── */
+.app-nav-right {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+/* Icon buttons */
+.app-icon-btn {
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  padding: 0.4rem 0.5rem;
+  font-size: 1rem;
+  cursor: pointer;
+  color: #94a3b8;
+  line-height: 1;
+  transition: background 0.15s, color 0.15s;
+}
+.app-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #e2e8f0;
+}
+
+/* Streak */
+.app-streak {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.3rem 0.5rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  color: #94a3b8;
+  cursor: default;
+}
+.app-streak-count {
+  font-weight: 600;
+  color: #e2e8f0;
+}
+
+/* Avatar button */
+.app-avatar-btn {
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+.app-avatar-btn:hover .app-avatar-sm {
+  box-shadow: 0 0 0 2px #a78bfa;
+}
+.app-avatar-sm {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #7c3aed, #4f46e5);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Admin button */
+.app-admin-btn {
+  background: transparent;
+  border: 1px solid #a78bfa;
+  color: #a78bfa;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.32rem 0.75rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-left: 0.3rem;
+}
+.app-admin-btn:hover {
+  background: rgba(167, 139, 250, 0.12);
+  color: #c4b5fd;
+  border-color: #c4b5fd;
+}
+
+/* Premium button */
+.app-premium-btn {
+  background: transparent;
+  border: 1px solid #f59e0b;
+  color: #f59e0b;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.35rem 0.85rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-left: 0.4rem;
+}
+.app-premium-btn:hover {
+  background: rgba(245, 158, 11, 0.12);
+  color: #fbbf24;
+  border-color: #fbbf24;
+}
+
+/* ── PROFILE WRAP ── */
+.app-profile-wrap {
+  position: relative;
+}
+
+/* ── PROFILE DROPDOWN ── */
+.app-profile-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 285px;
+  background: #2a2a3e;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+  z-index: 200;
+}
+
+/* Header */
+.apd-header {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1.1rem 1.1rem 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+.apd-header-link {
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  transition: background 0.15s;
+  border-radius: 8px 8px 0 0;
+}
+.apd-header-link:hover { background: rgba(255, 255, 255, 0.04); }
+
+.apd-avatar-circle {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #4a4a5e;
+  color: #a0aec0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.apd-avatar-icon {
+  width: 30px;
+  height: 30px;
+}
+
+.apd-header-info { flex: 1; min-width: 0; }
+.apd-name {
+  font-weight: 700;
+  font-size: 1rem;
+  color: #f1f5f9;
+  margin: 0 0 0.2rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.apd-sub-text {
+  font-size: 0.72rem;
+  color: #f59e0b;
+  line-height: 1.35;
+  margin: 0;
+}
+
+/* Feature grid */
+.apd-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+  padding: 0.8rem 0.9rem;
+}
+.apd-feat-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  background: #1e1e2e;
+  border: none;
+  border-radius: 10px;
+  padding: 0.6rem 0.3rem;
+  cursor: pointer;
+  color: #cbd5e1;
+  font-size: 0.7rem;
+  font-weight: 500;
+  transition: background 0.15s;
+}
+.apd-feat-btn:hover { background: #2d2d42; }
+.apd-feat-icon { font-size: 1.3rem; line-height: 1; }
+
+/* Menu items */
+.apd-menu {
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  padding: 0.4rem 0;
+}
+.apd-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 0.65rem 1.1rem;
+  cursor: pointer;
+  color: #cbd5e1;
+  font-size: 0.88rem;
+  text-align: left;
+  transition: background 0.15s;
+}
+.apd-menu-item:hover { background: rgba(255, 255, 255, 0.06); }
+a.apd-menu-item { text-decoration: none; }
+.apd-menu-icon { font-size: 1rem; width: 20px; text-align: center; flex-shrink: 0; }
+.apd-signout { color: #94a3b8; }
+.apd-signout:hover { background: rgba(239, 68, 68, 0.1); color: #f87171; }
+
+.apd-admin-link { color: #a78bfa; font-weight: 600; }
+.apd-admin-link:hover { background: rgba(124, 58, 237, 0.12); color: #c4b5fd; }
+
+/* ════════════════════════════════════════════════
+   LIGHT MODE
+   ════════════════════════════════════════════════ */
+[data-theme="light"] .app-nav {
+  background: rgba(255, 255, 255, 0.97);
+  border-bottom-color: rgba(0, 0, 0, 0.08);
+}
+[data-theme="light"] .app-nav-logo span {
+  background: linear-gradient(135deg, #7c3aed, #4f46e5);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+[data-theme="light"] .app-nav-link { color: #64748b; }
+[data-theme="light"] .app-nav-link:hover { color: #0f172a; }
+[data-theme="light"] .app-nav-link.active {
+  color: #0f172a;
+  border-bottom-color: #f59e0b;
+}
+[data-theme="light"] .app-icon-btn { color: #64748b; }
+[data-theme="light"] .app-icon-btn:hover {
+  background: rgba(0, 0, 0, 0.06);
+  color: #0f172a;
+}
+[data-theme="light"] .app-streak { color: #64748b; }
+[data-theme="light"] .app-streak-count { color: #0f172a; }
+[data-theme="light"] .app-premium-btn { border-color: #d97706; color: #d97706; }
+[data-theme="light"] .app-premium-btn:hover {
+  background: rgba(217, 119, 6, 0.08);
+  color: #b45309;
+  border-color: #b45309;
+}
+[data-theme="light"] .app-profile-dropdown {
+  background: #ffffff;
+  border-color: rgba(0, 0, 0, 0.1);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+}
+[data-theme="light"] .apd-header { border-bottom-color: rgba(0, 0, 0, 0.07); }
+[data-theme="light"] .apd-header-link:hover { background: rgba(0, 0, 0, 0.03); }
+[data-theme="light"] .apd-avatar-circle { background: #e2e8f0; color: #64748b; }
+[data-theme="light"] .apd-name { color: #0f172a; }
+[data-theme="light"] .apd-sub-text { color: #d97706; }
+[data-theme="light"] .apd-feat-btn { background: #f1f5f9; color: #374151; }
+[data-theme="light"] .apd-feat-btn:hover { background: #e2e8f0; }
+[data-theme="light"] .apd-menu { border-top-color: rgba(0, 0, 0, 0.07); }
+[data-theme="light"] .apd-menu-item { color: #374151; }
+[data-theme="light"] .apd-menu-item:hover { background: rgba(0, 0, 0, 0.05); }
+[data-theme="light"] .apd-signout { color: #64748b; }
+[data-theme="light"] .apd-signout:hover {
+  background: rgba(239, 68, 68, 0.08);
+  color: #ef4444;
+}

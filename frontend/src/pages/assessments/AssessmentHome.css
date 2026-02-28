@@ -1,0 +1,243 @@
+/* ── Root ── */
+.ah-root {
+  min-height: 100vh;
+  background: var(--bg, #0f172a);
+  color: var(--text, #e2e8f0);
+  font-family: 'Inter', sans-serif;
+}
+
+[data-theme="light"] .ah-root {
+  --bg: #f8fafc; --text: #0f172a; --card-bg: #fff;
+  --border: #e2e8f0; --muted: #64748b; --hover: #f1f5f9;
+}
+[data-theme="dark"] .ah-root, .ah-root {
+  --bg: #0f172a; --text: #e2e8f0; --card-bg: #1e293b;
+  --border: #334155; --muted: #94a3b8; --hover: #273449;
+}
+
+/* ── Hero ── */
+.ah-hero {
+  padding: 5rem 1.5rem 3rem;
+  text-align: center;
+  background: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(124,58,237,0.2) 0%, transparent 70%);
+  border-bottom: 1px solid var(--border);
+}
+
+.ah-hero-badge {
+  display: inline-block;
+  padding: 0.3rem 0.9rem;
+  background: rgba(124,58,237,0.15);
+  border: 1px solid rgba(124,58,237,0.35);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #a78bfa;
+  margin-bottom: 1.25rem;
+}
+
+.ah-hero-title {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 900;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+
+.ah-hero-sub {
+  color: var(--muted);
+  font-size: 1.05rem;
+  max-width: 540px;
+  margin: 0 auto 2rem;
+}
+
+.ah-hero-stats {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0;
+  flex-wrap: wrap;
+}
+
+.ah-hs-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  padding: 0 2rem;
+}
+.ah-hs-val   { font-size: 1.6rem; font-weight: 800; color: var(--text); }
+.ah-hs-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.ah-hs-sep   { width: 1px; height: 36px; background: var(--border); }
+
+/* ── Feature chips ── */
+.ah-features {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.ah-feat-chip {
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--card-bg);
+}
+
+/* ── Container ── */
+.ah-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+}
+
+.ah-section-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin-bottom: 1.75rem;
+  text-align: center;
+}
+
+/* ── Grid ── */
+.ah-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 4rem;
+}
+
+/* ── Language Card ── */
+.ah-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.5rem;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.ah-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.25);
+  border-color: var(--card-color, #a78bfa);
+}
+
+.ah-card--empty { opacity: 0.65; }
+
+.ah-card-accent {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--card-gradient);
+}
+
+.ah-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.ah-card-icon  { font-size: 2.2rem; }
+.ah-card-count { font-size: 0.8rem; font-weight: 700; }
+
+.ah-card-title {
+  font-size: 1.35rem;
+  font-weight: 800;
+  margin: 0 0 0.4rem;
+}
+
+.ah-card-desc {
+  font-size: 0.83rem;
+  color: var(--muted);
+  margin-bottom: 1rem;
+  line-height: 1.5;
+}
+
+.ah-card-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1.25rem;
+}
+
+.ah-topic-chip {
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.ah-card-btn {
+  width: 100%;
+  padding: 0.65rem;
+  border-radius: 9px;
+  border: none;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+.ah-card-btn:hover { opacity: 0.88; }
+
+/* ── How It Works ── */
+.ah-how { border-top: 1px solid var(--border); padding-top: 3rem; }
+
+.ah-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1.5rem;
+  text-align: center;
+}
+
+.ah-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.ah-step-num {
+  font-size: 0.7rem;
+  font-weight: 900;
+  color: #a78bfa;
+  letter-spacing: 0.1em;
+}
+
+.ah-step-icon  { font-size: 2rem; }
+
+.ah-step-title {
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.ah-step-desc {
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* Loading */
+.ah-loading {
+  text-align: center;
+  padding: 4rem;
+  color: var(--muted);
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .ah-grid { grid-template-columns: 1fr; }
+  .ah-hs-sep { display: none; }
+  .ah-hs-item { padding: 0 1rem; }
+}

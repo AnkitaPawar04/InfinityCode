@@ -1,0 +1,597 @@
+/* ── Root ── */
+.asp-root {
+  min-height: 100vh;
+  background: var(--bg, #0f172a);
+  color: var(--text, #e2e8f0);
+  font-family: 'Inter', sans-serif;
+}
+
+[data-theme="light"] .asp-root {
+  --bg: #f8fafc;
+  --text: #0f172a;
+  --card-bg: #ffffff;
+  --border: #e2e8f0;
+  --muted: #64748b;
+  --hover: #f1f5f9;
+}
+
+[data-theme="dark"] .asp-root,
+.asp-root {
+  --bg: #0f172a;
+  --text: #e2e8f0;
+  --card-bg: #1e293b;
+  --border: #334155;
+  --muted: #94a3b8;
+  --hover: #273449;
+}
+
+/* ── Hero ── */
+.asp-hero {
+  text-align: center;
+  padding: 4rem 1rem 2rem;
+  background: linear-gradient(135deg, rgba(124,58,237,0.15) 0%, rgba(16,185,129,0.08) 100%);
+  border-bottom: 1px solid var(--border);
+}
+
+.asp-hero h1 {
+  font-size: 2.2rem;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+}
+
+.asp-hero p {
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+/* ── Container ── */
+.asp-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+/* ── Filter row ── */
+.asp-filter-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.75rem;
+}
+
+.asp-filter-btn {
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.asp-filter-btn:hover, .asp-filter-btn.active {
+  background: var(--hover);
+}
+.asp-filter-btn.active { font-weight: 700; }
+
+.asp-count {
+  margin-left: auto;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* ── Grid ── */
+.asp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 1.25rem;
+}
+
+/* ── Card ── */
+.asp-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.asp-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+.asp-card--done { opacity: 0.85; }
+
+.asp-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+
+.asp-diff {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.asp-result-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+}
+.asp-result-badge.pass { background: rgba(16,185,129,0.15); color: #10b981; }
+.asp-result-badge.fail { background: rgba(239,68,68,0.12);  color: #ef4444; }
+
+.asp-card-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 0 0 0.4rem;
+}
+
+.asp-card-desc {
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin-bottom: 0.75rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.asp-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-bottom: 1rem;
+}
+
+.asp-already {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.asp-score-line {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+}
+
+.asp-score-val.pass { color: #10b981; font-weight: 700; }
+.asp-score-val.fail { color: #ef4444; font-weight: 700; }
+
+.asp-view-btn {
+  padding: 0.4rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.asp-start-btn {
+  padding: 0.6rem 1.1rem;
+  border-radius: 8px;
+  border: none;
+  background: #7c3aed;
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: opacity 0.15s;
+  width: 100%;
+}
+.asp-start-btn:hover { opacity: 0.85; }
+.asp-start-btn--big { font-size: 1rem; padding: 0.75rem 2rem; width: auto; }
+
+/* ── Loading / Empty ── */
+.asp-loading, .asp-center-msg {
+  text-align: center;
+  padding: 4rem 2rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.asp-error { color: #ef4444 !important; }
+
+.asp-empty {
+  text-align: center;
+  padding: 4rem 2rem;
+  color: var(--muted);
+  font-size: 3rem;
+}
+.asp-empty p { font-size: 1rem; margin-top: 0.75rem; }
+
+/* ──────────────────────────────────────
+   READY PAGE
+────────────────────────────────────── */
+.asp-ready-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 4rem 1rem;
+}
+
+.asp-ready-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 2.5rem;
+  max-width: 560px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  text-align: center;
+}
+
+.asp-ready-icon { font-size: 3.5rem; }
+
+.asp-ready-title {
+  font-size: 1.6rem;
+  font-weight: 800;
+  margin: 0;
+}
+
+.asp-ready-desc {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.asp-ready-meta {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.asp-ready-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.asp-ready-val { font-size: 1.3rem; font-weight: 700; }
+.asp-ready-key { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+
+.asp-rules {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+}
+
+.asp-rules li {
+  font-size: 0.85rem;
+  color: var(--muted);
+  padding: 0.35rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.asp-rules li:last-child { border-bottom: none; }
+
+.asp-btn-outline {
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+/* ──────────────────────────────────────
+   TAKING PAGE
+────────────────────────────────────── */
+.asp-taking {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Top bar */
+.asp-topbar {
+  position: fixed;
+  top: 0;
+  left: 0; right: 0;
+  z-index: 100;
+  height: 56px;
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.5rem;
+  gap: 1rem;
+}
+
+.asp-topbar-title { font-weight: 700; font-size: 0.95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.asp-topbar-right { display: flex; align-items: center; gap: 1rem; }
+
+.asp-timer {
+  font-size: 1rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #10b981;
+  min-width: 70px;
+}
+
+.asp-timer--warn { color: #ef4444; animation: asp-pulse 1s infinite; }
+
+@keyframes asp-pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.5; } }
+
+.asp-progress-txt { font-size: 0.8rem; color: var(--muted); white-space: nowrap; }
+
+.asp-submit-top {
+  padding: 0.4rem 0.9rem;
+  border-radius: 7px;
+  border: none;
+  background: #7c3aed;
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.asp-submit-top:disabled { opacity: 0.6; cursor: not-allowed; }
+
+/* Body */
+.asp-taking-body {
+  display: flex;
+  margin-top: 56px;
+  height: calc(100vh - 56px);
+  overflow: hidden;
+}
+
+/* Question navigator */
+.asp-q-nav {
+  width: 200px;
+  min-width: 200px;
+  background: var(--card-bg);
+  border-right: 1px solid var(--border);
+  padding: 1.25rem;
+  overflow-y: auto;
+}
+
+.asp-qn-title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin-bottom: 0.75rem;
+}
+
+.asp-qn-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+}
+
+.asp-qn-dot {
+  width: 34px;
+  height: 34px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.1s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.asp-qn-dot.answered { background: rgba(16,185,129,0.2); border-color: #10b981; color: #10b981; }
+.asp-qn-dot.current  { background: rgba(124,58,237,0.2); border-color: #7c3aed; color: #a78bfa; }
+
+.asp-qn-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.asp-qn-legend span.asp-qn-dot {
+  display: inline-flex !important;
+  width: 16px;
+  height: 16px;
+  border-radius: 3px;
+  vertical-align: middle;
+  margin-right: 0.3rem;
+}
+
+/* Question panel */
+.asp-q-panel {
+  flex: 1;
+  padding: 2rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.asp-error-banner {
+  background: rgba(239,68,68,0.1);
+  border: 1px solid rgba(239,68,68,0.3);
+  color: #ef4444;
+  border-radius: 8px;
+  padding: 0.6rem 1rem;
+  font-size: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+.asp-q-num {
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.75rem;
+}
+
+.asp-q-text {
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+  color: var(--text);
+}
+
+.asp-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-bottom: 2rem;
+}
+
+.asp-option {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.asp-option:hover { border-color: #7c3aed; background: rgba(124,58,237,0.07); }
+.asp-option--selected { border-color: #7c3aed; background: rgba(124,58,237,0.15); }
+
+.asp-option input[type="radio"] { display: none; }
+
+.asp-opt-letter {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  color: var(--muted);
+}
+.asp-option--selected .asp-opt-letter { background: #7c3aed; border-color: #7c3aed; color: #fff; }
+
+.asp-opt-text { font-size: 0.95rem; }
+
+.asp-q-nav-btns {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: flex-end;
+}
+
+.asp-nav-btn {
+  padding: 0.6rem 1.1rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.asp-nav-btn:hover { background: var(--hover); }
+.asp-nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.asp-nav-btn--next   { background: var(--card-bg); border-color: #60a5fa; color: #60a5fa; }
+.asp-nav-btn--submit { background: #10b981; border-color: #10b981; color: #fff; }
+.asp-nav-btn--submit:hover { opacity: 0.85; }
+
+/* ──────────────────────────────────────
+   RESULT PAGE
+────────────────────────────────────── */
+.asp-result-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 4rem 1rem;
+}
+
+.asp-result-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 3rem 2rem;
+  max-width: 520px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  text-align: center;
+}
+
+.asp-result-icon { font-size: 4rem; }
+.asp-result-title { color: var(--muted); font-size: 0.9rem; }
+
+.asp-result-stats {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.asp-rs-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+}
+.asp-rs-val   { font-size: 2rem; font-weight: 800; }
+.asp-rs-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+
+.asp-pass-banner {
+  width: 100%;
+  padding: 0.85rem 1.25rem;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+.asp-pass-banner.pass { background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.3); color: #10b981; }
+.asp-pass-banner.fail { background: rgba(239,68,68,0.1);  border: 1px solid rgba(239,68,68,0.3);  color: #ef4444; }
+
+.asp-result-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; justify-content: center; margin-top: 0.5rem; }
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .asp-taking-body { flex-direction: column; }
+  .asp-q-nav {
+    width: 100%;
+    min-width: unset;
+    height: auto;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    padding: 0.75rem;
+  }
+  .asp-qn-grid { grid-template-columns: repeat(6, 1fr); }
+  .asp-qn-legend { flex-direction: row; }
+  .asp-q-panel { padding: 1rem; }
+  .asp-taking-body { height: auto; overflow: visible; }
+  .asp-topbar-title { display: none; }
+}

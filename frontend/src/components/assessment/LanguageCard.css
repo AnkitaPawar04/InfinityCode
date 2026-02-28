@@ -1,0 +1,129 @@
+/* LanguageCard.css – standalone reusable card component */
+
+.lc-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 1.35rem 1.25rem 1rem;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: var(--card-bg, #1e293b);
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s;
+  overflow: hidden;
+  width: 100%;
+}
+
+.lc-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  border-color: var(--lc-color, #7c3aed);
+}
+
+/* Top coloured band */
+.lc-band {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--lc-gradient, linear-gradient(90deg, #7c3aed, #4f46e5));
+  border-radius: 14px 14px 0 0;
+}
+
+/* Faint gradient glow on hover */
+.lc-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--lc-gradient, transparent);
+  opacity: 0;
+  transition: opacity 0.25s;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.lc-card:hover::before { opacity: 0.06; }
+
+/* Header row */
+.lc-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.lc-icon {
+  font-size: 1.85rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.lc-title-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.lc-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #e2e8f0;
+  line-height: 1.2;
+}
+
+[data-theme="light"] .lc-title { color: #0f172a; }
+
+.lc-count {
+  font-size: 0.7rem;
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+/* Success rate badge */
+.lc-rate {
+  padding: 0.2rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Topic chips */
+.lc-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.lc-chip {
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #94a3b8;
+}
+
+[data-theme="light"] .lc-chip {
+  background: rgba(0, 0, 0, 0.04);
+  border-color: rgba(0, 0, 0, 0.08);
+  color: #475569;
+}
+
+/* Footer */
+.lc-footer {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.lc-explore {
+  font-size: 0.78rem;
+  font-weight: 700;
+  transition: opacity 0.15s;
+}
+
+.lc-card:hover .lc-explore { opacity: 0.75; }
